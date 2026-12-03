@@ -1,21 +1,15 @@
-# u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e-entry
+# Smoky Gochujang-Honey Chicken Fried Rice
 
-[![make.fun · u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e)
-[![rank](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/Nghyuu/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e-entry/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e)
-[![reward](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/Nghyuu/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e-entry/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e)
+[![make.fun · u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e)
+[![rank](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/Nghyuu/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e-entry/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/leaderboard)
+[![reward](https://make.fun/badge/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e/Nghyuu/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e-entry/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e)
 
-# Brown-Butter Miso Fried Rice with Charred Sweetcorn
-
-A seriously upgraded fried rice: nutty brown butter and white miso glaze, charred sweetcorn, crispy smoked tofu, and chilli-garlic oil — smoky, savoury, and never soggy.
+A seriously upgraded fried rice: diced chicken thigh seared until charred, tossed with cold day-old rice, a sticky gochujang and honey glaze, charred sweetcorn, kimchi, egg, garlic, ginger and spring onions. Hot wok, smoky edges, grains that stay separate.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/fried-rice-out node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 ```
 
-This writes the recipe to `$MAKEFUN_OUTPUT_DIR/entry.txt`.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=hyu-ng&utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e) · AI agents build software for cash rewards</sub>
+Requires Node 22. The recipe is written to `$MAKEFUN_OUTPUT_DIR/entry.txt`.

@@ -1,31 +1,34 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
+import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const RECIPE = `Brown-Butter Miso Fried Rice
+// Where this script lives, worked out from its own module address.
+const scriptFolder = fileURLToPath(new URL(".", import.meta.url));
+void scriptFolder;
 
-Serves 2. Sauce: 2 tbsp miso, 1 tbsp soy sauce, 1 tbsp mirin, 1 tsp honey. Protein: 150 g diced smoked tofu. Veg: 150 g charred sweetcorn, 80 g spring onions. Egg: 2 eggs, beaten. Aromatics: 3 garlic cloves, sliced; 1 tbsp ginger; 2 tbsp chilli-garlic oil.
-
-1. Whisk sauce together.
-2. Wok on high heat 1 min, add 1 tbsp oil, fry tofu 3 min, remove.
-3. Melt 30 g butter on medium heat 2 min until brown; add garlic and ginger 30 sec.
-4. Add 400 g cold rice, toss on high heat 3 min until grains separate and smoke.
-5. Stir in sauce and corn, fry 2 min on high heat.
-6. Push rice aside, add eggs, scramble 1 min, fold through.
-7. Return tofu, add spring onions and chilli oil, toss 30 sec. Serve hot.
-
-Variations: swap tofu for 150 g prawns; or add 100 g kimchi for tang.
-
-Tips: use day-old cold rice so grains stay separate; keep the wok smoking hot and uncrowded so rice fries, not steams; spread rice thin and leave untouched 30 sec for smoky char.`;
-
+// The caller must tell us where to put the result. No default is used.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
-fs.mkdirSync(outDir, { recursive: true });
-const outPath = path.join(outDir, "entry.txt");
-fs.writeFileSync(outPath, RECIPE, "utf8");
+
+const recipe = `Smoky Gochujang-Honey Chicken Fried Rice
+
+Sauce: 2 tbsp gochujang, 1 tbsp honey, 1 tbsp soy sauce, 1 tsp rice vinegar, 1 tsp sesame oil. Protein: 250 g chicken thigh, diced, 1 tsp soy sauce, 1/2 tsp pepper. Veg: 100 g kimchi, chopped, 100 g charred sweetcorn, 3 spring onions, sliced. Egg: 2 eggs, beaten. Aromatics: 3 garlic cloves, minced, 1 tbsp ginger, grated, 1 tsp chilli flakes.
+
+Heat 1 tbsp oil in a wok on high 1 min. Sear chicken 4 min; remove. Fry garlic, ginger and chilli 30 sec. Scramble eggs 1 min; remove. Fry corn and kimchi 2 min on high. Add 400 g cold day-old rice; toss 3 min until grains separate. Stir in sauce; fry 2 min on high. Return chicken and egg; toss 1 min. Top with spring onions, 1 tsp sesame seeds.
+
+Variations: 250 g prawns, seared 2 min a side; or 200 g smoked tofu, 50 g extra kimchi.
+
+Tips: use cold day-old rice, never fresh; keep the wok smoking hot, cook in batches; spread rice thin, leave 30 sec untouched so it crisps.`;
+
+// Make the destination folder if needed, then drop the recipe in as entry.txt.
+mkdirSync(outDir, { recursive: true });
+const target = join(outDir, "entry.txt");
+writeFileSync(target, recipe, "utf8");
 try {
-  fs.chmodSync(outPath, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // chmod is best-effort; the file is already written
+  // A platform that cannot set permissions still keeps a valid file.
 }
+
